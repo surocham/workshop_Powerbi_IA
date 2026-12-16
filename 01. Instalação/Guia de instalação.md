@@ -312,12 +312,12 @@ claude --version     # se usar Claude Code
 copilot --version    # se usar o Copilot CLI
 ```
 
-- [ ] Power BI Desktop instalado, com PBIP/TMDL/PBIR ligados
-- [ ] VS Code instalado e conectado ao GitHub
-- [ ] Git instalado, com nome e e-mail configurados
-- [ ] Conta no GitHub criada
-- [ ] Node.js v22 ou mais novo
-- [ ] Claude Code **ou** GitHub Copilot funcionando no VS Code
+- [x] Power BI Desktop instalado, com PBIP/TMDL/PBIR ligados
+- [x] VS Code instalado e conectado ao GitHub
+- [x] Git instalado, com nome e e-mail configurados
+- [x] Conta no GitHub criada
+- [x] Node.js v22 ou mais novo
+- [x] Claude Code **ou** GitHub Copilot funcionando no VS Code
 - [ ] **Antes do Dia 2:** MCP de modelagem instalado e o teste de conexão listando as tabelas
 
 ## Problemas comuns

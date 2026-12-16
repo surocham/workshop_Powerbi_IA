@@ -89,15 +89,35 @@ table f_atendimento
 
 		annotation SummarizationSetBy = Automatic
 
+	column 'Data Atendimento'
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 3410f6b4-f1b8-4a7e-95fe-4f887a109798
+		summarizeBy: none
+		sourceColumn: Data Atendimento
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Data Liberação'
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: a97f2035-42c8-405b-95f9-ee3f99aa962b
+		summarizeBy: none
+		sourceColumn: Data Liberação
+
+		annotation UnderlyingDateTimeDataType = Date
+
 	partition f_atendimento = m
 		mode: import
 		source =
 				let
-				    Source = Csv.Document(File.Contents("C:\Users\Utilizador\Documents\Obsidian\Second Brain\01 Projects\Conferences\Jornada de Dados\Golden Labs - Dataset\f_atendimento.csv"),[Delimiter=",", Columns=10, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    Source = Csv.Document(File.Contents("C:\Users\Utilizador\Documents\Obsidian\Second Brain\01 Projects\Conferences\Jornada de Dados\Golden Labs - Dataset\f_atendimento.csv"),[Delimiter=",", Columns=10, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
 				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
-				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Data/Hora Atendimento", type datetime}, {"ID Atendimento", type text}, {"ID Paciente", type text}, {"ID Unidade", Int64.Type}, {"ID Recepcionista", Int64.Type}, {"ID Convênio", Int64.Type}, {"ID Procedimento", Int64.Type}, {"Qtde Item", Int64.Type}, {"Valor", Int64.Type}, {"Data/Hora Liberação", type datetime}})
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Data/Hora Atendimento", type datetime}, {"ID Atendimento", type text}, {"ID Paciente", type text}, {"ID Unidade", Int64.Type}, {"ID Recepcionista", Int64.Type}, {"ID Convênio", Int64.Type}, {"ID Procedimento", Int64.Type}, {"Qtde Item", Int64.Type}, {"Valor", Int64.Type}, {"Data/Hora Liberação", type datetime}}),
+				    #"Data Atendimento" = Table.AddColumn(#"Changed Type", "Data Atendimento", each DateTime.Date([#"Data/Hora Atendimento"]), type date),
+				    #"Data Liberação" = Table.AddColumn(#"Data Atendimento", "Data Liberação", each if [#"Data/Hora Liberação"] = null then null else DateTime.Date([#"Data/Hora Liberação"]), type nullable date)
 				in
-				    #"Changed Type"
+				    #"Data Liberação"
 
 	annotation PBI_ResultType = Table
 

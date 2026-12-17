@@ -4,7 +4,7 @@
     {
       "ordinal": 0,
       "scrollPosition": {
-        "x": 233.37796609869346,
+        "x": 432.90719335908432,
         "y": 0
       },
       "nodes": [
@@ -108,6 +108,19 @@
           "nodeLineageTag": "082efb5a-6977-4c8c-97df-ee765a25a274",
           "size": {
             "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2276.9934392793111,
+            "y": 422.01122630869713
+          },
+          "nodeIndex": "_Medidas",
+          "nodeLineageTag": "5ab71ac6-0337-41be-b05a-9f83eedf5e6d",
+          "size": {
+            "height": 200,
             "width": 234
           },
           "zIndex": 0

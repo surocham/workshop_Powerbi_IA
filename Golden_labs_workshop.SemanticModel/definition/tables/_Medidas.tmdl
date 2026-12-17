@@ -1,0 +1,13 @@
+/// Tabela só de medidas. As medidas ficam nas pastas do catálogo de medidas
+table _Medidas
+	lineageTag: 5ab71ac6-0337-41be-b05a-9f83eedf5e6d
+
+	column Medidas
+		lineageTag: 99091d60-1da5-4758-bf06-79a52b264d25
+		isNameInferred
+		sourceColumn: [Medidas]
+
+	partition _Medidas = calculated
+		mode: import
+		source = ROW ( "Medidas", BLANK () )
+

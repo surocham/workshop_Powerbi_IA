@@ -1,6 +1,6 @@
 ---
 name: medidas-dax
-description: Cria as colunas calculadas, as medidas DAX e o grupo de cálculo do Golden Labs pelo MCP do Power BI (powerbi-modeling), a partir do catálogo de medidas (`Knowledge (Silver)/catalogo-de-medidas.csv`). Todas as medidas ficam na tabela `_Medidas`. Valida cada expressão antes de criar, cria em ondas na ordem das dependências e confere os números contra a referência. Use quando o pedido envolver criar, atualizar ou conferir medidas DAX, colunas calculadas, Ticket Médio, % da meta, crescimento, mês anterior, ano anterior ou grupo de cálculo. Nunca escreva DAX que não esteja no catálogo.
+description: Cria as colunas calculadas, as medidas DAX e o grupo de cálculo do Golden Labs pelo MCP do Power BI (powerbi-modeling), a partir do catálogo de medidas (`Silver/catalogo-de-medidas.csv`). Todas as medidas ficam na tabela `_Medidas`. Valida cada expressão antes de criar, cria em ondas na ordem das dependências e confere os números contra a referência. Use quando o pedido envolver criar, atualizar ou conferir medidas DAX, colunas calculadas, Ticket Médio, % da meta, crescimento, mês anterior, ano anterior ou grupo de cálculo. Nunca escreva DAX que não esteja no catálogo.
 ---
 
 # Medidas DAX pelo MCP: Golden Labs
@@ -14,7 +14,7 @@ Leia o `AGENTS.md` antes de começar. Se o catálogo e o `AGENTS.md` discordarem
 1. **Com MCP, o Power BI Desktop tem que estar aberto**, com o `Golden_labs_gabarito.pbip` carregado e atualizado. O MCP escreve no modelo do Desktop; os arquivos TMDL só mudam quando a pessoa **salva** (Ctrl+S). Não edite os `.tmdl` à mão enquanto o Desktop estiver aberto.
 2. **Trabalhe numa branch** (`medidas`, por exemplo), nunca direto na `main`.
 3. **Conecte no modelo certo.** `connection_operations` → `ListLocalInstances` e depois `Connect` na instância do `Golden_labs_gabarito`. Se houver mais de um Desktop aberto (o `Gold_labs` dos alunos, por exemplo), confirme com a pessoa qual é o certo. Nunca crie medida no modelo errado.
-4. **Leia o catálogo inteiro:** `Knowledge (Silver)/catalogo-de-medidas.csv` (separador `;`, UTF-8 com BOM, aspas duplas dobradas dentro dos campos: `""Atendimento""` é `"Atendimento"`). Nunca leia o `.xlsx`: ele é só a versão de leitura.
+4. **Leia o catálogo inteiro:** `Silver/catalogo-de-medidas.csv` (separador `;`, UTF-8 com BOM, aspas duplas dobradas dentro dos campos: `""Atendimento""` é `"Atendimento"`). Nunca leia o `.xlsx`: ele é só a versão de leitura.
 5. **Confira o modelo contra o catálogo** pelo MCP (`table_operations`, `column_operations` e `measure_operations` com `List`):
    - toda tabela e coluna de `Colunas usadas` existe com o nome exato (`Calendário` com acento, `'Índice Dia Útil'`, `'Prazo de Pagamento (dias)'`, `'Data de Inauguração'`);
    - o relacionamento `f_atendimento[Data Liberação]` → `Calendário[Data]` existe e está **inativo**;
@@ -62,7 +62,7 @@ Se já existir uma tabela de medidas com outro nome, ou medidas do catálogo em 
 | `DAX (rascunho)` | `expression` | Veja o Passo 4 |
 | `Filtros e exceções` = "Oculta" | `isHidden: true` | Hoje só a C01 (Idade no Atendimento) |
 
-Colunas calculadas: tipo de dado pelo resultado. C01 e C03 → `int64` com `summarizeBy: none`. C02 → `string`. C04 → `boolean` com o formato `"Sim";"Sim";"Não"`.
+Colunas calculadas: tipo de dado pelo resultado. C01 e C03 → `int64` com `summarizeBy: none`. C02 → `string`. C04 → `string` (`"Sim"`, `"Não"` ou `BLANK()`), sem formato. No modelo, uma expressão booleana converte o resultado `BLANK()` em `FALSE`; M11 filtra o texto `"Sim"` para manter taxas, cancelados e pendentes em branco.
 
 ## Passo 4: do rascunho ao DAX final
 
@@ -98,7 +98,7 @@ Crie uma fase por vez, com `options.useTransaction: true` (se uma falhar, nada d
 | Fase | Objetos | Conferência da fase |
 |---|---|---|
 | 0. Tabela de medidas | `_Medidas` (Passo 2), se ainda não existir | Aparece no topo da lista de campos, com a coluna `Medidas` oculta e sem relacionamento |
-| 1. Colunas calculadas | C01 → C02 e C03 → C04 (a ordem importa) | Distribuição de `Faixa Etária` com contagem de atendimentos (4 faixas, sem vazio fora de pacientes sem nascimento). Quantidade de itens com `Laudo no Prazo` verdadeiro, falso e vazio |
+| 1. Colunas calculadas | C01 → C02 e C03 → C04 (a ordem importa) | Distribuição de `Faixa Etária` com contagem de atendimentos (4 faixas, sem vazio fora de pacientes sem nascimento). Quantidade de itens com `Laudo no Prazo` `"Sim"`, `"Não"` e vazio |
 | 2. Medidas base | M01, M02, M03, M04, M05, M07, M08, M09, M10, M11, M12, M13 | **M03 de 2025 = R$ 4.237.874,85** (critério de aceite: se não bater, pare). M13 = 10/12/2026. M01 por ano na casa de ~60 mil. M02 maior que M01 |
 | 3. Derivadas simples | M14, M19, M20, M23 | M14 na casa de ~R$ 80. M19 entre 0% e 100%. M23 só tem valor depois de 10/12/2026 |
 | 4. Metas proporcionais | M15, M16 | Mês fechado: igual à meta cheia (M08, M09). Dezembro/2026: menor que a meta cheia. Por dia: vazio |

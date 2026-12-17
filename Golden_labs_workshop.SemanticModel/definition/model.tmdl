@@ -11,7 +11,7 @@ annotation __PBI_TimeIntelligenceEnabled = 0
 
 annotation PBI_QueryOrder = ["d_convenio","d_paciente","d_procedimento","d_recepcionista","d_unidade","f_atendimento","f_meta","feriados_rj","Calendário"]
 
-annotation PBI_ProTooling = ["DevMode","TMDLView_Desktop"]
+annotation PBI_ProTooling = ["DevMode","TMDLView_Desktop","MCP-PBIModeling"]
 
 ref table d_convenio
 ref table d_paciente
@@ -21,6 +21,7 @@ ref table d_unidade
 ref table f_atendimento
 ref table f_meta
 ref table Calendário
+ref table _Medidas
 
 ref cultureInfo en-US
 

@@ -1,4 +1,4 @@
-"""Gera Knowledge (Silver)/catalogo-de-medidas.xlsx a partir do CSV e do bus-matrix.md.
+"""Gera Silver/catalogo-de-medidas.xlsx a partir do CSV e do bus-matrix.md.
 
 O CSV é a fonte da verdade (tem diff no Git). O Excel é a versão de leitura para o
 negócio: nunca edite o .xlsx à mão, rode este script de novo depois de cada mudança.
@@ -17,7 +17,7 @@ from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
 from openpyxl.utils import get_column_letter
 
 RAIZ = Path(__file__).resolve().parents[3]
-PASTA = RAIZ / "Knowledge (Silver)"
+PASTA = RAIZ / "Silver"
 CSV = PASTA / "catalogo-de-medidas.csv"
 BUS = PASTA / "bus-matrix.md"
 SAIDA = PASTA / "catalogo-de-medidas.xlsx"

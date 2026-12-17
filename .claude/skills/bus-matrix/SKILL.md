@@ -5,7 +5,7 @@ description: Monta e atualiza o bus matrix e o catálogo de medidas do Golden La
 
 # Bus matrix e catálogo de medidas: Golden Labs
 
-Antes de escrever qualquer DAX, toda medida precisa estar **definida, aprovada e ligada a uma pergunta de negócio**. Esta skill gera três arquivos em `Knowledge (Silver)/`:
+Antes de escrever qualquer DAX, toda medida precisa estar **definida, aprovada e ligada a uma pergunta de negócio**. Esta skill gera três arquivos em `Silver/`:
 
 | Arquivo | O que é | Para quem |
 |---|---|---|
@@ -18,7 +18,7 @@ O CSV é a fonte da verdade pelo mesmo motivo que o PBIP substitui o PBIX: **tex
 ## Fontes, nesta ordem
 
 1. `AGENTS.md`: as definições aprovadas, o painel e o critério de aceite.
-2. As atas em `Knowledge (Silver)/`: o detalhe e quem pediu o quê.
+2. As atas em `Silver/`: o detalhe e quem pediu o quê.
 3. O modelo em `*.SemanticModel/definition/`: os nomes **reais** de tabelas, colunas e relacionamentos.
 4. Se `catalogo-de-medidas.csv` já existir: leia antes. Você vai **atualizar**, não recriar.
 
@@ -154,7 +154,7 @@ Antes de entregar, confira nos dois sentidos:
 
 ## Gate: como entregar
 
-1. Gere ou atualize `Knowledge (Silver)/bus-matrix.md` e `Knowledge (Silver)/catalogo-de-medidas.csv`, e depois rode `gerar_excel.py` para gerar `Knowledge (Silver)/catalogo-de-medidas.xlsx`. Confira a saída do script: o número de medidas tem que bater com as linhas do CSV.
+1. Gere ou atualize `Silver/bus-matrix.md` e `Silver/catalogo-de-medidas.csv`, e depois rode `gerar_excel.py` para gerar `Silver/catalogo-de-medidas.xlsx`. Confira a saída do script: o número de medidas tem que bater com as linhas do CSV.
 2. No chat, mostre um resumo: o bus matrix e uma tabela curta **ID | Medida | Definição | Página | Status**.
 3. Liste **"Preciso da sua confirmação"**: toda medida `Pendente`, toda definição ambígua e toda coluna que ainda não existe no modelo.
 4. Na atualização de um catálogo existente, liste o que mudou: medidas novas, definições alteradas e medidas removidas. **Definição alterada de medida já criada é change request**: avise quais medidas DAX precisam ser refeitas.
